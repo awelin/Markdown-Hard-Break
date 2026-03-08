@@ -1,0 +1,70 @@
+{
+  "name": "markdown-hard-break",
+  "displayName": "Markdown Hard Break",
+  "description": "Add and manage Markdown hard breaks (2 trailing spaces) with ease. Supports single line, selection, and document-wide normalization.",
+  "version": "1.0.0",
+  "publisher": "ZelinYang21",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/awelin/markdown-hard-break.git"
+  },
+  "keywords": [
+    "markdown",
+    "hard-break",
+    "line-break",
+    "trailing-spaces",
+    "markdown-preview"
+  ],
+  "categories": [
+    "Other",
+    "Markdown"
+  ],
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "activationEvents": [
+    "onCommand:markdown-hard-break.addHardBreak",
+    "onCommand:markdown-hard-break.normalizeHardBreaks"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "markdown-hard-break.addHardBreak",
+        "title": "Markdown: Add Hard Break"
+      },
+      {
+        "command": "markdown-hard-break.normalizeHardBreaks",
+        "title": "Markdown: Normalize Hard Breaks"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "markdown-hard-break.addHardBreak",
+        "key": "Ctrl+Shift+Enter",
+        "mac": "Cmd+Shift+Enter",
+        "when": "editorTextFocus && editorLangId == 'markdown'"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.109.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@typescript-eslint/eslint-plugin": "^8.45.0",
+    "@typescript-eslint/parser": "^8.45.0",
+    "eslint": "^9.36.0",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2"
+  },
+  "license": "MIT"
+}
